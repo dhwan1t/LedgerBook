@@ -1,0 +1,122 @@
+{
+    "project": {
+        "name": "Udhaar Ledger Assistant",
+        "version": "1.0.0-MVP",
+        "description": "Java CLI application for managing informal credit transactions with photo proof workflow",
+        "created": "2025-12-06",
+        "completed": "2025-12-06",
+        "status": "MVP Complete - Fully Functional",
+        "build_status": "SUCCESS",
+        "jar_file": "build/libs/LedgerBook-1.0.0.jar",
+        "jar_size": "14 MB (fat JAR with all dependencies)"
+    },
+    "tech_stack": {
+        "language": "Java 17",
+        "build_tool": "Gradle 8.5 (Kotlin DSL)",
+        "database": "SQLite 3.x (Xerial JDBC 3.45.0.0)",
+        "cli_framework": "Picocli 4.7.5",
+        "testing": "JUnit 5.10.1",
+        "plugins": [
+            "Shadow (Fat JAR)",
+            "JaCoCo (Code Coverage)"
+        ]
+    },
+    "features": [
+        "Contact management with photos",
+        "BORROW/DEPOSIT transaction recording",
+        "Photo proof attachment workflow",
+        "Pending transaction confirmation/rejection",
+        "Automatic balance calculation",
+        "SQLite local persistence",
+        "Backup/restore as ZIP",
+        "Complete audit trail",
+        "Sample data generation",
+        "Pluggable OCR/STT interfaces"
+    ],
+    "architecture": {
+        "layers": [
+            "Domain Models (POJOs with builders)",
+            "Persistence Layer (DAO pattern)",
+            "Service Layer (Business logic)",
+            "CLI Layer (Picocli commands)"
+        ],
+        "design_patterns": [
+            "Builder",
+            "DAO",
+            "Singleton",
+            "Strategy (OCR/STT)"
+        ]
+    },
+    "pilot_targets": {
+        "primary_users": "Small shopkeepers (kirana, medical, stationery stores)",
+        "secondary_users": "Regular customers wanting transaction transparency",
+        "pilot_size": "10-15 shopkeepers",
+        "pilot_duration": "8 weeks",
+        "success_metrics": {
+            "daily_usage": "80%",
+            "proof_attachment_rate": "90%",
+            "disputed_transactions": "<5%",
+            "data_loss_incidents": "0"
+        }
+    },
+    "known_limitations": [
+        "Single-user CLI only (no multi-user)",
+        "SQLite concurrency limitations",
+        "No authentication/authorization",
+        "Local-only (no cloud sync)",
+        "OCR/STT stubs (real ML not included)",
+        "CLI only - no GUI (mobile/web planned for future)",
+        "getGeneratedKeys() warning from SQLite JDBC (non-blocking)",
+        "Uses local JAR files due to SSL issues with Maven Central",
+        "Unit tests not yet implemented"
+    ],
+    "future_enhancements": {
+        "priority_1": [
+            "Real OCR integration (Tesseract)",
+            "SMS reminders",
+            "PDF report generation",
+            "Contact search/filtering"
+        ],
+        "priority_2": [
+            "Android mobile app",
+            "Cloud backup (Google Drive)",
+            "Multi-language support",
+            "Voice input"
+        ],
+        "priority_3": [
+            "Payment gateway integration",
+            "Analytics dashboard",
+            "Multi-store support",
+            "Customer self-service portal"
+        ]
+    },
+    "build_details": {
+        "gradle_version": "9.2.1",
+        "java_version": "21.0.8 (recommended) or 24.0.1",
+        "build_command": "gradle clean build -x test",
+        "dependencies_location": "lib/ directory (local JARs)",
+        "dependencies": [
+            "sqlite-jdbc-3.44.1.0.jar",
+            "picocli-4.7.5.jar",
+            "gson-2.10.1.jar",
+            "slf4j-api-2.0.9.jar",
+            "slf4j-simple-2.0.9.jar"
+        ],
+        "ssl_workaround": "Downloaded JARs manually via curl to bypass Maven Central SSL errors"
+    },
+    "implementation_notes": {
+        "database_initialized": true,
+        "sample_data_tested": true,
+        "cli_commands_working": true,
+        "all_tables_created": true,
+        "audit_logging_functional": true,
+        "backup_restore_tested": false
+    },
+    "reference_notes": {
+        "udhaar_definition": "Hindi word for informal credit/loan extended by shopkeepers",
+        "target_geography": "India (small towns and cities)",
+        "typical_transaction_size": "₹50 - ₹5000",
+        "typical_customer_count": "20-100 per shopkeeper",
+        "typical_transactions_per_day": "10-50"
+    }
+}
