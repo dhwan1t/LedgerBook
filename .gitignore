@@ -1,13 +1,22 @@
-# Gradle
+# Gradle (Java/Kotlin project root)
 .gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-# Runtime data directories
-data/
-release/
+# Android build outputs (specific paths)
+android/app/build/
+android/build/
+android/.gradle/
+android/app/.cxx/
+android/local.properties
+*.apk
+*.aab
+
+# Runtime data directories (root level only)
+/data/
+/release/
 
 # IDE
 .idea/
